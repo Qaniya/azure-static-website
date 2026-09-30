@@ -1,45 +1,125 @@
-# Azure Static Website Deployment
+☁️ Azure Static Website Deployment
+A beginner-level Azure Fundamentals project demonstrating how to deploy and host a static HTML/CSS website using Azure Storage Static Website.
 
-A beginner-level **Microsoft Azure Fundamentals** project demonstrating how to host a static website using **Azure Storage Account Static Website hosting**.
+📖 Description
+This project demonstrates the deployment of a simple static website using Microsoft Azure Storage.
+The website was created using HTML and CSS and hosted through an Azure Storage Account using the Static Website feature.
+The project was built as a hands-on exercise to practice basic Azure resource creation, Storage Account configuration, static website hosting, and file deployment through the Azure Portal.
 
-This project focuses on understanding basic Azure services, cloud storage, static website hosting, and deploying web files to the cloud using the Azure Portal.
+📸 Screenshots / Demo
+Azure Storage Account
+Static Website Configuration
+Static Website Endpoint
+Website Files
+Live Website
+ 
+🌐 Live Demo
+Azure Static Website:
+Add your Azure Static Website URL here
+📂 Source Code
+GitHub Repository:
+Add your GitHub Repository URL here
 
----
+✨ Features
+•	Simple responsive static website
+•	HTML-based website structure
+•	CSS-based styling
+•	Azure Storage Account hosting
+•	Azure Static Website configuration
+•	$web container for website files
+•	Custom 404.html error page
+•	Public Azure website endpoint
 
-## Project Overview
+🛠️ Tech Stack
+Frontend
+•	HTML5
+•	CSS3
+Cloud
+•	Microsoft Azure
+•	Azure Storage Account
+•	Azure Static Website
+Management
+•	Azure Portal
 
-In this project, I created a simple static website using **HTML5 and CSS3** and hosted it on **Microsoft Azure Storage**.
+📋 Prerequisites
+Before starting this project, you need:
+•	A Microsoft Azure account
+•	An active Azure subscription
+•	A web browser
+•	Basic knowledge of HTML and CSS
+•	A code editor such as VS Code
 
-Instead of using a traditional web server or virtual machine, Azure Storage Static Website hosting was used to make the website publicly accessible through an Azure-provided endpoint.
+⚙️ Installation
+1. Clone the Repository
+git clone https://github.com/your-username/azure-static-website.git
+2. Navigate to the Project
+cd azure-static-website
+3. Open the Website
+Open:
+index.html
+in your web browser to test the website locally.
 
-The main purpose of this project was to gain practical, hands-on experience with **Azure Fundamentals**.
+☁️ Azure Deployment
+Step 1 — Create Resource Group
+Create a Resource Group from the Azure Portal.
+Step 2 — Create Storage Account
+Create an Azure Storage Account inside the Resource Group.
+Step 3 — Enable Static Website
+Open:
+Storage Account
+      ↓
+Data Management
+      ↓
+Static Website
+Enable Static Website hosting.
+Configure:
+Index document: index.html
+Error document: 404.html
+Step 4 — Upload Website Files
+Upload the following files to the $web container:
+$web/
+│
+├── index.html
+├── style.css
+└── 404.html
+Step 5 — Open Website
+Copy the Primary Web Endpoint from the Static Website configuration and open it in a browser.
 
----
+🚀 Usage
+Local Usage
+Open index.html in a browser to view the website locally.
+Azure Usage
+After deployment, access the website using the Azure Static Website endpoint.
+User Browser
+     ↓
+Azure Web Endpoint
+     ↓
+Azure Storage Account
+     ↓
+$web Container
+     ↓
+Website Files
 
-## Learning Objectives
+📁 Project Structure
+azure-static-website/
+│
+├── index.html
+├── style.css
+├── 404.html
+│
+├── Screenshots/
+│   ├── Storage Account.PNG
+│   ├── static enable.PNG
+│   ├── static WEB.PNG
+│   ├── Web Files.PNG
+│   └── Live Web.PNG
+│
+└── README.md
 
-Through this project, I aimed to understand:
-
-* What an Azure Storage Account is
-* How Azure Storage works
-* How static website hosting works
-* How to create and configure an Azure Storage Account
-* How to enable Static Website hosting
-* How to use the `$web` container
-* How to upload website files to Azure Storage
-* How Azure provides a public website endpoint
-* Basic cloud deployment concepts
-
----
-
-## Architecture
-
-The project uses a simple Azure Storage architecture:
-
-```text
+🏗️ Architecture
                  ┌─────────────────┐
                  │      User       │
-                 │    Browser      │
+                 │     Browser     │
                  └────────┬────────┘
                           │
                           ▼
@@ -54,165 +134,45 @@ The project uses a simple Azure Storage architecture:
                  │      $web       │
                  └────────┬────────┘
                           │
-                 ┌────────┼────────┐
-                 ▼        ▼        ▼
-            index.html style.css 404.html
-```
+              ┌───────────┼───────────┐
+              ▼           ▼           ▼
+         index.html   style.css   404.html
 
----
-
-## Technologies & Azure Services
-
-| Technology / Service  | Purpose                             |
-| --------------------- | ----------------------------------- |
-| HTML5                 | Website structure                   |
-| CSS3                  | Website styling                     |
-| Microsoft Azure       | Cloud platform                      |
-| Azure Storage Account | Stores and hosts website files      |
-| Azure Static Website  | Hosts the static website            |
-| Azure Portal          | Creates and manages Azure resources |
-
----
-
-# Implementation
-
-## Step 1 — Create an Azure Storage Account
-
-I created an **Azure Storage Account** using the Azure Portal.
-
-The Storage Account provides the cloud storage required for the website.
-
----
-
-## Step 2 — Enable Static Website
-
-I enabled the **Static Website** feature in the Storage Account.
-
-The following settings were configured:
-
-* **Index document:** `index.html`
-* **Error document:** `404.html`
-
-Azure automatically provides a special container called:
-
-```text
-$web
-```
-
-This container is used to store the files required for the static website.
-
----
-
-## Step 3 — Create Website Files
-
-I created a simple website using HTML and CSS.
-
-### Project Structure
-
-```text
-azure-static-website/
-│
-├── index.html
-├── style.css
-├── 404.html
-└── README.md
-```
-
----
-
-## Step 4 — Upload Files to Azure
-
-The website files were uploaded to the Azure Storage `$web` container.
-
-```text
-$web/
-│
-├── index.html
-├── style.css
-└── 404.html
-```
-
----
-
-## Step 5 — Access the Website
-
-After uploading the required files, I accessed the website using the **Primary Web Endpoint** provided by Azure Storage.
-
-The website was successfully hosted and made accessible through the Azure endpoint.
-
----
-
-#  Screenshots
-
-## Azure Storage Account
-
-Storage Account created for the project.
-
----
-
-## Static Website Configuration
-
-Static Website hosting enabled in the Azure Storage Account.
-
----
-
-## Static Website Endpoint
-
-Azure Static Website configuration and endpoint.
-
----
-
-## Website Files
-
-Website files uploaded to the `$web` container.
-
----
-
-## Live Website
-
-The final website running through the Azure Static Website endpoint.
-
----
-
-# Challenge Faced
-
-Initially, the website was not accessible because the Static Website configuration was not correctly configured.
-
-I checked the Storage Account settings and verified that:
-
-* Static Website hosting was enabled
-* `index.html` was configured correctly
-* `404.html` was configured correctly
-* Website files were uploaded to the `$web` container
-
+⚠️ Challenges
+During the deployment, the website was initially not accessible.
+The issue was related to the Static Website configuration and website file placement.
+Solution
+I verified:
+•	Static Website hosting was enabled
+•	index.html was configured as the index document
+•	404.html was configured as the error document
+•	Required files were uploaded to the $web container
 After correcting the configuration, the website became accessible through the Azure endpoint.
 
----
+📚 What I Learned
+•	Creating an Azure Resource Group
+•	Creating an Azure Storage Account
+•	Configuring Static Website hosting
+•	Uploading files to the $web container
+•	Configuring index and error documents
+•	Accessing the Azure Static Website endpoint
+•	Managing Azure resources through Azure Portal
 
-# What I Learned
+🤝 Contributing
+This is a personal learning project, but suggestions and improvements are welcome.
+If you would like to contribute:
+1.	Fork the repository
+2.	Create a new branch
+3.	Make your changes
+4.	Commit your changes
+5.	Create a Pull Request
+Example:
+git checkout -b feature/improvement
+git add .
+git commit -m "Improve website"
+git push origin feature/improvement
 
-This project helped me gain practical knowledge of fundamental Azure concepts, including:
-
-* Azure Storage Accounts
-* Azure Storage containers
-* Static Website hosting
-* `$web` container
-* Azure Portal
-* Cloud-based website hosting
-* Azure resource configuration
-* Basic cloud deployment
-
----
-
-# Future Improvements
-
-As I continue learning Azure, I can extend this project by exploring:
-
-* Custom Domain configuration
-* HTTPS
-* Azure CDN / Azure Front Door
-* Azure CLI
-* Azure monitoring
-* Additional Azure Storage features
-
+📄 License
+This project is available for educational and learning purposes.
+If you reuse the project, please provide appropriate credit to the original author.
 
