@@ -1,178 +1,123 @@
-☁️ Azure Static Website Deployment
-A beginner-level Azure Fundamentals project demonstrating how to deploy and host a static HTML/CSS website using Azure Storage Static Website.
+# Azure Static Website
 
-📖 Description
-This project demonstrates the deployment of a simple static website using Microsoft Azure Storage.
-The website was created using HTML and CSS and hosted through an Azure Storage Account using the Static Website feature.
-The project was built as a hands-on exercise to practice basic Azure resource creation, Storage Account configuration, static website hosting, and file deployment through the Azure Portal.
+A simple HTML and CSS website hosted with the static website feature of Azure Storage. This project demonstrates the core steps for configuring an Azure Storage account, publishing website files to the `$web` container, and accessing the site through its Azure endpoint.
 
-📸 Screenshots / Demo
-Azure Storage Account
-Static Website Configuration
-Static Website Endpoint
-Website Files
-Live Website
- 
-🌐 Live Demo
-Azure Static Website:
-Add your Azure Static Website URL here
-📂 Source Code
-GitHub Repository:
-Add your GitHub Repository URL here
+## Overview
 
-✨ Features
-•	Simple responsive static website
-•	HTML-based website structure
-•	CSS-based styling
-•	Azure Storage Account hosting
-•	Azure Static Website configuration
-•	$web container for website files
-•	Custom 404.html error page
-•	Public Azure website endpoint
+The site is built with plain HTML and CSS and does not require a build tool or application server. It can be opened locally in a browser or deployed to an Azure Storage account configured for static website hosting.
 
-🛠️ Tech Stack
-Frontend
-•	HTML5
-•	CSS3
-Cloud
-•	Microsoft Azure
-•	Azure Storage Account
-•	Azure Static Website
-Management
-•	Azure Portal
+## Features
 
-📋 Prerequisites
-Before starting this project, you need:
-•	A Microsoft Azure account
-•	An active Azure subscription
-•	A web browser
-•	Basic knowledge of HTML and CSS
-•	A code editor such as VS Code
+- Static website built with HTML5 and CSS3
+- Azure Storage static website hosting
+- `index.html` as the home page
+- `404.html` as the custom error page
+- Website files served from the `$web` container
 
-⚙️ Installation
-1. Clone the Repository
-git clone https://github.com/your-username/azure-static-website.git
-2. Navigate to the Project
-cd azure-static-website
-3. Open the Website
-Open:
-index.html
-in your web browser to test the website locally.
+## Technology
 
-☁️ Azure Deployment
-Step 1 — Create Resource Group
-Create a Resource Group from the Azure Portal.
-Step 2 — Create Storage Account
-Create an Azure Storage Account inside the Resource Group.
-Step 3 — Enable Static Website
-Open:
-Storage Account
-      ↓
-Data Management
-      ↓
-Static Website
-Enable Static Website hosting.
-Configure:
-Index document: index.html
-Error document: 404.html
-Step 4 — Upload Website Files
-Upload the following files to the $web container:
-$web/
-│
-├── index.html
-├── style.css
-└── 404.html
-Step 5 — Open Website
-Copy the Primary Web Endpoint from the Static Website configuration and open it in a browser.
+- HTML5
+- CSS3
+- Microsoft Azure Storage static website hosting
 
-🚀 Usage
-Local Usage
-Open index.html in a browser to view the website locally.
-Azure Usage
-After deployment, access the website using the Azure Static Website endpoint.
-User Browser
-     ↓
-Azure Web Endpoint
-     ↓
-Azure Storage Account
-     ↓
-$web Container
-     ↓
-Website Files
+## Project structure
 
-📁 Project Structure
+```text
 azure-static-website/
-│
 ├── index.html
 ├── style.css
 ├── 404.html
-│
 ├── Screenshots/
 │   ├── Storage Account.PNG
 │   ├── static enable.PNG
 │   ├── static WEB.PNG
 │   ├── Web Files.PNG
 │   └── Live Web.PNG
-│
 └── README.md
+```
 
-🏗️ Architecture
-                 ┌─────────────────┐
-                 │      User       │
-                 │     Browser     │
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │ Azure Storage   │
-                 │    Account      │
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │ Static Website  │
-                 │      $web       │
-                 └────────┬────────┘
-                          │
-              ┌───────────┼───────────┐
-              ▼           ▼           ▼
-         index.html   style.css   404.html
+## Run locally
 
-⚠️ Challenges
-During the deployment, the website was initially not accessible.
-The issue was related to the Static Website configuration and website file placement.
-Solution
-I verified:
-•	Static Website hosting was enabled
-•	index.html was configured as the index document
-•	404.html was configured as the error document
-•	Required files were uploaded to the $web container
-After correcting the configuration, the website became accessible through the Azure endpoint.
+1. Clone the repository:
 
-📚 What I Learned
-•	Creating an Azure Resource Group
-•	Creating an Azure Storage Account
-•	Configuring Static Website hosting
-•	Uploading files to the $web container
-•	Configuring index and error documents
-•	Accessing the Azure Static Website endpoint
-•	Managing Azure resources through Azure Portal
+   ```bash
+   git clone https://github.com/Qaniya/azure-static-website.git
+   ```
 
-🤝 Contributing
-This is a personal learning project, but suggestions and improvements are welcome.
-If you would like to contribute:
-1.	Fork the repository
-2.	Create a new branch
-3.	Make your changes
-4.	Commit your changes
-5.	Create a Pull Request
-Example:
-git checkout -b feature/improvement
+2. Change to the project directory:
+
+   ```bash
+   cd azure-static-website
+   ```
+
+3. Open `index.html` in a web browser. No installation or build step is required.
+
+## Deploy to Azure Storage
+
+### Prerequisites
+
+- An Azure account with an active subscription
+- Permission to create and configure Azure resources
+- The project files from this repository
+
+### 1. Create a storage account
+
+In the [Azure portal](https://portal.azure.com/), create a Storage account. For static website hosting, use a supported general-purpose v2 (StorageV2) account.
+
+### 2. Enable static website hosting
+
+In the storage account, open **Data management > Static website**, enable the feature, and set:
+
+- **Index document name:** `index.html`
+- **Error document path:** `404.html`
+
+Save the configuration. Azure will create the `$web` container and display the primary web endpoint.
+
+### 3. Upload the site files
+
+Upload `index.html`, `style.css`, and `404.html` to the root of the `$web` container. Keep the files together and preserve their names and letter casing so that the page can load its stylesheet and error page correctly.
+
+### 4. Verify the deployment
+
+Open the primary web endpoint shown on the **Static website** page in a browser. Confirm that the home page and its styling load as expected.
+
+## Live site and screenshots
+
+The live website endpoint is assigned by Azure when static website hosting is enabled. Add the endpoint here after deployment:
+
+> **Live site:** _Add the Azure primary web endpoint_
+
+Deployment screenshots are available in the [`Screenshots/`](Screenshots/) directory.
+
+## Troubleshooting
+
+If the site does not load or appears unstyled, check that:
+
+- Static website hosting is enabled on the storage account.
+- `index.html` is configured as the index document.
+- The website files are uploaded to the root of the `$web` container.
+- File names and casing match the configured names and references in the HTML.
+- You are opening the primary **web** endpoint, not the Blob service endpoint.
+
+## What this project demonstrates
+
+- Creating and configuring an Azure Storage account
+- Enabling static website hosting
+- Publishing website files through the `$web` container
+- Using the Azure-provided website endpoint
+
+## Contributing
+
+Suggestions and improvements are welcome. To contribute, fork the repository, create a feature branch, make your changes, and open a pull request.
+
+```bash
+git checkout -b feature/my-improvement
+# Make and test your changes
 git add .
-git commit -m "Improve website"
-git push origin feature/improvement
+git commit -m "Describe the improvement"
+git push origin feature/my-improvement
+```
 
-📄 License
-This project is available for educational and learning purposes.
-If you reuse the project, please provide appropriate credit to the original author.
+## License
 
+No license file is currently included in this repository. Unless a license is added, all rights remain with the repository owner; please contact the owner before reusing or distributing the project.
